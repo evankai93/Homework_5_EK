@@ -12,6 +12,7 @@ knitr::opts_chunk$set(echo = FALSE, message = FALSE)
 ```{r data_load}
 library(tidyverse)
 library(tigris)
+library(sf)
 
 homicides <- read_csv("C:/Users/evank/OneDrive/Documents/R 535/Homework_5_EK/data/homicide-data.csv")
 ```
@@ -28,6 +29,10 @@ chicago_homicides <- homicides |>
   mutate(solved = fct_recode(solved, solved = "TRUE", unsolved = "FALSE")) |> 
   select(reported_date, victim_race, lat, lon, solved) |> 
   mutate(reported_date = ymd(reported_date))
+
+chi_blocks <- block_groups("IL", "Cook")
+
+chi_county <- county_subdivisions("IL", "Cook")
 ```
 
 
