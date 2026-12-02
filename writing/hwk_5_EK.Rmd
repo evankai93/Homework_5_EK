@@ -18,7 +18,12 @@ homicides <- read_csv("C:/Users/evank/OneDrive/Documents/R 535/Homework_5_EK/dat
 homicides <- homicides |> 
   mutate(city_name = paste(city, state, sep = ", "))
 
-homicides <- homicides |> 
+chicago_homicides <- homicides |> 
+  filter(city == "Chicago")
+```
+
+``` {r}
+cases <- homicides |> 
   mutate(solved = paste(disposition == "Closed by arrest")) |> 
   mutate(solved = factor(solved)) |> 
   mutate(solved = fct_recode(solved, solved = "TRUE", unsolved = "FALSE")) |> 
