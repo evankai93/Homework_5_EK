@@ -35,5 +35,11 @@ chi_blocks <- block_groups("IL", "Cook")
 chi_county <- county_subdivisions("IL", "Cook")
 ```
 
+```{r map_creation}
+chicago_homicides |> 
+  ggplot() +
+  geom_sf(data = chi_county)
+
+```
 
 
