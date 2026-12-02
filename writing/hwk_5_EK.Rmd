@@ -9,3 +9,13 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
+```{r data_load}
+library(tidyverse)
+
+homicides <- read_csv("C:/Users/evank/OneDrive/Documents/R 535/Homework_5_EK/data/homicide-data.csv")
+```
+```{r q_1}
+homicides <- homicides |> 
+  mutate(city_name = paste(city, state, sep = ", "))
+```
+
