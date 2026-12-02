@@ -14,7 +14,7 @@ library(tidyverse)
 library(tigris)
 library(sf)
 
-homicides <- read_csv("C:/Users/evank/OneDrive/Documents/R 535/Homework_5_EK/data/homicide-data.csv")
+homicides <- read_csv("../data/homicide-data.csv")
 ```
 
 
