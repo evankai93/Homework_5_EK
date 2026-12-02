@@ -14,8 +14,19 @@ library(tidyverse)
 
 homicides <- read_csv("C:/Users/evank/OneDrive/Documents/R 535/Homework_5_EK/data/homicide-data.csv")
 ```
-```{r q_1}
+```{r object_creation}
 homicides <- homicides |> 
   mutate(city_name = paste(city, state, sep = ", "))
+
+homicides <- homicides |> 
+  mutate(solved = paste(disposition == "Closed by arrest")) |> 
+  mutate(solved = factor(solved)) |> 
+  mutate(solved = fct_recode(solved, solved = "TRUE", unsolved = "FALSE")) |> 
+  group_by(solved, city_name) |> 
+  count() |> 
+  pivot_wider(names_from = solved,
+              values_from = n) |> 
+  mutate(total = sum(solved, unsolved)) |> 
+  ungroup()
 ```
 
