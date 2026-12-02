@@ -11,27 +11,24 @@ knitr::opts_chunk$set(echo = FALSE, message = FALSE)
 
 ```{r data_load}
 library(tidyverse)
+library(tigris)
 
 homicides <- read_csv("C:/Users/evank/OneDrive/Documents/R 535/Homework_5_EK/data/homicide-data.csv")
 ```
+
+
 ```{r object_creation}
 homicides <- homicides |> 
   mutate(city_name = paste(city, state, sep = ", "))
 
 chicago_homicides <- homicides |> 
-  filter(city == "Chicago")
-```
-
-``` {r}
-cases <- homicides |> 
+  filter(city == "Chicago") |> 
   mutate(solved = paste(disposition == "Closed by arrest")) |> 
   mutate(solved = factor(solved)) |> 
   mutate(solved = fct_recode(solved, solved = "TRUE", unsolved = "FALSE")) |> 
-  group_by(solved, city_name) |> 
-  count() |> 
-  pivot_wider(names_from = solved,
-              values_from = n) |> 
-  mutate(total = sum(solved, unsolved)) |> 
-  ungroup()
+  select(reported_date, victim_race, lat, lon, solved) |> 
+  mutate(reported_date = ymd(reported_date))
 ```
+
+
 
