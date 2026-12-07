@@ -38,10 +38,11 @@ chi_sf <- chicago_homicides |>
   st_as_sf(coords = c("lat", "lon"), crs = 4269)
 ```
 
-```{r map_creation}
+```{r map_creation, fig.asp=.75}
 ggplot() +
   geom_sf(data = chi_blocks, fill = "blue") +
-  geom_sf(data = chi_sf)
+  geom_sf(data = chi_sf, color = "purple") +
+  coord_sf(xlim = c(-87, -88), ylim = c(41, 42.5))
   
 
 ```
