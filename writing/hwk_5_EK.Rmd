@@ -33,12 +33,15 @@ chicago_homicides <- homicides |>
 chi_blocks <- block_groups("IL", "Cook")
 
 chi_county <- county_subdivisions("IL", "Cook")
+
+chi_sf <- chicago_homicides |> 
+  st_as_sf(coords = c("lat", "lon"), crs = 4269)
 ```
 
 ```{r map_creation}
 ggplot() +
-  geom_sf(data = chi_county, color = "lightgrey") +
-  geom_sf(data = chi_blocks, fill = "blue")
+  geom_sf(data = chi_blocks, fill = "blue") +
+  geom_sf(data = chi_sf)
   
 
 ```
