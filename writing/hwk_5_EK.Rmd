@@ -18,7 +18,7 @@ homicides <- read_csv("../data/homicide-data.csv")
 ```
 
 
-```{r object_creation}
+```{r object_creation, include=FALSE}
 homicides <- homicides |> 
   mutate(city_name = paste(city, state, sep = ", "))
 
@@ -34,6 +34,9 @@ chi_blocks <- block_groups("IL", "Cook")
 
 chi_county <- county_subdivisions("IL", "Cook")
 
+chicago_homicides |> 
+  group_by(victim_race) |> 
+  count()
 
 ```
 
