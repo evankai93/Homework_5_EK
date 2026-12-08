@@ -28,7 +28,8 @@ chicago_homicides <- homicides |>
   mutate(solved = factor(solved)) |> 
   mutate(solved = fct_recode(solved, solved = "TRUE", unsolved = "FALSE")) |> 
   select(reported_date, victim_race, lat, lon, solved) |> 
-  mutate(reported_date = ymd(reported_date))
+  mutate(reported_date = ymd(reported_date)) |> 
+  filter(victim_race %in% c("Black", "Hispanic", "White"))
 
 chi_blocks <- block_groups("IL", "Cook")
 
@@ -42,9 +43,11 @@ chicago_homicides |>
 
 ```{r map_creation, fig.asp=.75}
 ggplot() +
-  geom_sf(data = chi_blocks, fill = "lightgrey") +
-  geom_point(data = chicago_homicides, aes(x = lon, y = lat)) +
-  facet_wrap(vars(victim_race))
+  geom_sf(data = chi_blocks) +
+  geom_point(data = chicago_homicides, aes(x = lon, y = lat, color = victim_race),
+             size = 0.75, alpha = 0.5) +
+  facet_wrap(vars(solved)) +
+  theme_minimal()
   
 
 ```
