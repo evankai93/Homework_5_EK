@@ -41,13 +41,15 @@ chicago_homicides |>
 
 ```
 
-```{r map_creation, fig.asp=.75}
+```{r map_creation, fig.width=15, fig.height=7, out.width="100%"}
 ggplot() +
   geom_sf(data = chi_blocks) +
   geom_point(data = chicago_homicides, aes(x = lon, y = lat, color = victim_race),
              size = 0.75, alpha = 0.5) +
   facet_wrap(vars(solved)) +
-  theme_minimal()
+  theme_minimal() +
+  labs(x = "", y = "", title = "Solved vs. Unsolved Homicides in Chicago, IL 
+       by Race Group '07-'17")
   
 
 ```
